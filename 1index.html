@@ -1,0 +1,2347 @@
+ 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PROYECTO PAEC | ECO PLANET</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --green:#a3ff68;
+ --dark:#071c18;
+ --panel:#102d25;
+ --white:#f4fff8;
+ --muted:#a8c4b5;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ font-family:Poppins,sans-serif;
+ background:var(--dark);
+ color:var(--white);
+}
+
+button{font-family:inherit;cursor:pointer}
+
+.page{
+ display:none;
+ min-height:100vh;
+ padding:120px 8% 75px;
+ animation:appear .4s;
+}
+
+.page.active{display:block}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(12px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.logo{
+ font-size:23px;
+ font-weight:800;
+ color:var(--green);
+}
+
+.logo span{color:white}
+
+/* PORTADA */
+
+.hero{
+ min-height:100vh;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ padding:90px 6%;
+ background:
+ linear-gradient(#071c1870,#071c18ef),
+ url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1800') center/cover;
+}
+
+.hero h1{
+ font-size:clamp(48px,8vw,90px);
+ letter-spacing:-3px;
+}
+
+.hero h1 span{color:var(--green)}
+
+.slogan{
+ font-size:clamp(17px,3vw,23px);
+ margin:15px 0;
+ color:#d8eadf;
+}
+
+.hero-description{
+ max-width:650px;
+ color:#c3d8cc;
+ line-height:1.8;
+ margin-bottom:30px;
+}
+
+/* MENÚ */
+
+.navigation{
+ display:flex;
+ justify-content:center;
+ gap:12px;
+ flex-wrap:wrap;
+ margin-top:10px;
+}
+
+.nav-btn,.btn{
+ border:1px solid #a3ff6870;
+ background:#102d25;
+ color:white;
+ padding:13px 21px;
+ border-radius:30px;
+ font-weight:600;
+ transition:.3s;
+}
+
+.nav-btn:hover,
+.nav-btn.selected,
+.btn{
+ background:var(--green);
+ color:#102319;
+}
+
+.nav-btn:hover,.btn:hover{
+ transform:translateY(-3px);
+}
+
+.top-menu{
+ position:fixed;
+ top:0;
+ left:0;
+ width:100%;
+ z-index:1000;
+ display:none;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+ padding:15px 5%;
+ background:#071c18f5;
+ border-bottom:1px solid #a3ff6840;
+ backdrop-filter:blur(12px);
+}
+
+.top-menu .navigation{margin:0}
+
+.top-menu .nav-btn{
+ padding:10px 16px;
+ font-size:12px;
+}
+
+/* ENCABEZADOS */
+
+.page-heading{margin-bottom:35px}
+
+.page-heading small{
+ color:var(--green);
+ letter-spacing:3px;
+ font-weight:700;
+}
+
+.page-heading h2{
+ font-size:clamp(30px,5vw,46px);
+ margin:12px 0;
+}
+
+.page-heading p{
+ color:var(--muted);
+ line-height:1.8;
+ max-width:700px;
+}
+
+/* TARJETAS */
+
+.cards{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:22px;
+}
+
+.card{
+ background:var(--panel);
+ border:1px solid #ffffff18;
+ border-radius:18px;
+ overflow:hidden;
+ transition:.3s;
+}
+
+.card:hover{
+ transform:translateY(-5px);
+ border-color:var(--green);
+}
+
+.card img{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+}
+
+.card-content{padding:20px}
+
+.card h3{margin-bottom:10px}
+
+.card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7;
+}
+
+.card button{margin-top:16px}
+
+/* INFORMACIÓN INTERACTIVA */
+
+.detail{
+ display:none;
+ background:var(--panel);
+ border:1px solid #a3ff6855;
+ border-radius:20px;
+ margin-top:30px;
+ overflow:hidden;
+}
+
+.detail.show{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ animation:appear .35s;
+}
+
+.detail img{
+ width:100%;
+ height:100%;
+ min-height:300px;
+ object-fit:cover;
+}
+
+.detail-content{padding:30px}
+
+.detail-content h3{
+ font-size:25px;
+ margin-bottom:15px;
+ color:var(--green);
+}
+
+.detail-content p{
+ color:#c1d4c9;
+ line-height:1.9;
+ font-size:14px;
+}
+
+.close{
+ background:#ffffff18;
+ border:0;
+ color:white;
+ padding:9px 15px;
+ border-radius:20px;
+ margin-top:20px;
+}
+
+/* SOLUCIONES CREATIVAS */
+
+.solutions-intro{
+ background:linear-gradient(120deg,#183f2e,#102d25);
+ border:1px solid #a3ff6845;
+ border-radius:22px;
+ padding:30px;
+ margin-bottom:30px;
+ position:relative;
+ overflow:hidden;
+}
+
+.solutions-intro:after{
+ content:"🌎";
+ position:absolute;
+ right:25px;
+ top:10px;
+ font-size:95px;
+ opacity:.13;
+}
+
+.solutions-intro h3{
+ color:var(--green);
+ font-size:23px;
+ margin-bottom:10px;
+}
+
+.solutions-intro p{
+ color:#d1e5d8;
+ line-height:1.8;
+ max-width:650px;
+ font-size:14px;
+}
+
+.three-r{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ margin:25px 0 35px;
+}
+
+.r-card{
+ padding:22px;
+ text-align:center;
+ border-radius:18px;
+ background:#102d25;
+ border:1px solid #a3ff6840;
+ transition:.3s;
+}
+
+.r-card:hover{
+ transform:translateY(-6px);
+ background:#194333;
+}
+
+.r-card .big-icon{font-size:38px}
+
+.r-card h3{
+ color:var(--green);
+ margin:8px 0;
+}
+
+.r-card p{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.7;
+}
+
+.solutions-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:20px;
+}
+
+.solution-card{
+ background:linear-gradient(145deg,#153a2d,#0d261f);
+ border:1px solid #ffffff18;
+ border-radius:20px;
+ padding:24px;
+ position:relative;
+ overflow:hidden;
+ transition:.35s;
+}
+
+.solution-card:hover{
+ transform:translateY(-7px);
+ border-color:var(--green);
+ box-shadow:0 12px 30px #0005;
+}
+
+.solution-number{
+ position:absolute;
+ right:18px;
+ top:12px;
+ font-size:34px;
+ font-weight:800;
+ color:#a3ff6820;
+}
+
+.solution-icon{
+ width:58px;
+ height:58px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ border-radius:17px;
+ background:#a3ff681c;
+ font-size:30px;
+ margin-bottom:17px;
+}
+
+.solution-card h3{
+ font-size:19px;
+ margin-bottom:10px;
+}
+
+.solution-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
+.tip{
+ margin-top:17px;
+ padding:12px;
+ border-radius:12px;
+ background:#a3ff6810;
+ border-left:3px solid var(--green);
+ color:#d7f1df;
+ font-size:12px;
+ line-height:1.7;
+}
+
+.tip b{color:var(--green)}
+
+.impact-banner{
+ margin-top:30px;
+ padding:25px;
+ border-radius:20px;
+ text-align:center;
+ background:linear-gradient(120deg,#a3ff68,#d8ffb9);
+ color:#102319;
+}
+
+.impact-banner h3{font-size:23px}
+
+.impact-banner p{
+ margin-top:8px;
+ font-size:13px;
+}
+
+/* PANELES */
+
+.panel{
+ background:var(--panel);
+ border:1px solid #ffffff15;
+ padding:25px;
+ border-radius:20px;
+ margin-bottom:20px;
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+ gap:18px;
+}
+
+.info-card{
+ padding:24px;
+ background:var(--panel);
+ border-radius:18px;
+}
+
+.info-card .emoji{font-size:38px}
+
+.info-card h3{margin:12px 0}
+
+.info-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
+/* JUEGOS */
+
+.game{
+ background:var(--panel);
+ border-radius:20px;
+ padding:25px;
+ margin-bottom:25px;
+ border:1px solid #ffffff15;
+}
+
+.game h3{
+ font-size:21px;
+ margin-bottom:12px;
+}
+
+.game p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+ margin-bottom:18px;
+}
+
+.score{
+ color:var(--green);
+ font-weight:700;
+ margin-bottom:18px;
+}
+
+.answers{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.answer{
+ background:#ffffff0c;
+ border:1px solid #ffffff25;
+ color:white;
+ padding:13px;
+ border-radius:12px;
+ text-align:left;
+}
+
+.answer:hover{border-color:var(--green)}
+
+.answer:disabled{opacity:.8}
+
+.feedback{
+ color:var(--green);
+ margin-top:15px;
+ min-height:25px;
+ font-size:14px;
+}
+
+.action{
+ background:var(--green);
+ color:#102319;
+ border:0;
+ border-radius:12px;
+ padding:12px 20px;
+ font-weight:700;
+ margin-top:15px;
+ transition:.3s;
+}
+
+.action:hover{transform:translateY(-3px)}
+
+/* SOPA DE LETRAS */
+
+.word-grid{
+ display:grid;
+ grid-template-columns:repeat(10,34px);
+ gap:4px;
+ justify-content:center;
+ margin:20px auto;
+}
+
+.letter{
+ width:34px;
+ height:34px;
+ border-radius:5px;
+ border:1px solid #ffffff20;
+ background:#173c30;
+ color:white;
+ font-weight:700;
+}
+
+.letter.selected{
+ background:var(--green);
+ color:#071c18;
+}
+
+.letter.found{
+ background:#267c4c;
+ color:white;
+}
+
+.word-list{
+ display:flex;
+ gap:10px;
+ justify-content:center;
+ flex-wrap:wrap;
+ margin:20px 0;
+}
+
+.word{
+ padding:7px 12px;
+ background:#ffffff12;
+ border-radius:20px;
+ font-size:13px;
+}
+
+.word.done{
+ text-decoration:line-through;
+ color:var(--green);
+}
+
+/* MEMORAMA MÁS GRANDE */
+
+.memory-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(65px,110px));
+ gap:14px;
+ justify-content:center;
+ max-width:520px;
+ margin:25px auto;
+}
+
+.memory-card{
+ height:110px;
+ border:1px solid #ffffff25;
+ border-radius:16px;
+ background:linear-gradient(145deg,#24543e,#153b2c);
+ color:white;
+ font-size:38px;
+ transition:.25s;
+ box-shadow:0 5px 12px #0003;
+}
+
+.memory-card:hover{
+ transform:scale(1.04);
+ border-color:var(--green);
+}
+
+.memory-card.open{
+ background:#d5f7c9;
+ color:#102319;
+}
+
+.memory-card.matched{
+ background:#267c4c;
+ border-color:var(--green);
+}
+
+/* CLASIFICACIÓN */
+
+.sort-row{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+ padding:13px;
+ background:#ffffff0a;
+ border-radius:12px;
+ margin:10px 0;
+ flex-wrap:wrap;
+}
+
+.sort-row select{
+ background:#173c30;
+ color:white;
+ border:1px solid #ffffff30;
+ border-radius:8px;
+ padding:9px;
+}
+
+/* NUEVO JUEGO: RESCATA EL PLANETA */
+
+.rescue-grid{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(65px,100px));
+ gap:12px;
+ justify-content:center;
+ margin:25px auto;
+}
+
+.rescue-item{
+ height:90px;
+ border-radius:16px;
+ background:linear-gradient(145deg,#24543e,#153b2c);
+ border:1px solid #ffffff25;
+ color:white;
+ font-size:35px;
+ transition:.25s;
+}
+
+.rescue-item:hover{
+ transform:scale(1.07);
+ border-color:var(--green);
+}
+
+.rescue-item.collected{
+ background:#267c4c;
+ opacity:.65;
+ transform:scale(.92);
+}
+
+.rescue-item.safe{
+ background:#173c30;
+}
+
+/* MISIONES */
+
+.mission{
+ display:flex;
+ gap:15px;
+ padding:17px;
+ background:var(--panel);
+ border-radius:13px;
+ margin:10px 0;
+ align-items:center;
+}
+
+.mission input{
+ width:20px;
+ height:20px;
+ accent-color:var(--green);
+}
+
+.progress{
+ height:10px;
+ background:#ffffff20;
+ border-radius:20px;
+ overflow:hidden;
+ margin:20px 0;
+}
+
+.progress div{
+ height:100%;
+ background:var(--green);
+ width:0;
+ transition:.4s;
+}
+
+/* AUDIO Y VIDEO */
+
+.media-section{
+ margin-top:45px;
+}
+
+.media-section h2{
+ font-size:clamp(25px,4vw,34px);
+ margin-bottom:12px;
+}
+
+.media-section > p{
+ color:var(--muted);
+ line-height:1.8;
+ font-size:14px;
+ margin-bottom:22px;
+}
+
+.media-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+ gap:22px;
+}
+
+.media-card{
+ background:var(--panel);
+ border:1px solid #a3ff6840;
+ border-radius:18px;
+ padding:24px;
+ overflow:hidden;
+}
+
+.media-card h3{
+ color:var(--green);
+ margin-bottom:12px;
+}
+
+.media-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+ margin-bottom:15px;
+}
+
+.media-icon{
+ font-size:42px;
+ margin-bottom:10px;
+}
+
+.audio-controls{
+ display:flex;
+ flex-wrap:wrap;
+ gap:9px;
+}
+
+.audio-controls button{
+ border:0;
+ border-radius:25px;
+ padding:11px 16px;
+ font-weight:700;
+ background:var(--green);
+ color:#102319;
+}
+
+.audio-controls button.secondary{
+ background:#ffffff18;
+ color:white;
+ border:1px solid #a3ff6870;
+}
+
+.audio-status{
+ margin-top:15px;
+ color:var(--green);
+ font-size:12px;
+ min-height:20px;
+}
+
+.video-container{
+ position:relative;
+ width:100%;
+ aspect-ratio:16/9;
+ overflow:hidden;
+ border-radius:13px;
+ background:#071c18;
+}
+
+.video-container iframe{
+ width:100%;
+ height:100%;
+ border:0;
+}
+
+/* BOTONES INFERIORES */
+
+.page-navigation{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ margin-top:50px;
+ padding-top:25px;
+ border-top:1px solid #ffffff20;
+}
+
+.page-navigation button{
+ border:1px solid #a3ff6870;
+ background:var(--green);
+ color:#102319;
+ padding:13px 22px;
+ border-radius:30px;
+ font-weight:700;
+ transition:.3s;
+}
+
+.page-navigation button:hover{
+ transform:translateY(-3px);
+}
+
+/* PIE DE PÁGINA */
+
+footer{
+ text-align:center;
+ padding:30px;
+ background:#04130f;
+ color:var(--muted);
+ font-size:12px;
+}
+
+footer p{margin-top:5px}
+
+/* RESPONSIVE */
+
+@media(max-width:700px){
+
+ .top-menu{
+  flex-direction:column;
+  padding:10px 3%;
+  gap:8px;
+ }
+
+ .top-menu .logo{font-size:18px}
+
+ .top-menu .navigation{gap:6px}
+
+ .top-menu .nav-btn{
+  padding:8px 10px;
+  font-size:10px;
+ }
+
+ .page{padding:145px 5% 55px}
+
+ .detail.show{grid-template-columns:1fr}
+
+ .detail img{
+  height:220px;
+  min-height:0;
+ }
+
+ .answers{grid-template-columns:1fr}
+
+ .word-grid{
+  grid-template-columns:repeat(10,28px);
+  gap:3px;
+ }
+
+ .letter{
+  width:28px;
+  height:28px;
+  font-size:12px;
+ }
+
+ .memory-grid{
+  grid-template-columns:repeat(4,minmax(55px,75px));
+  gap:9px;
+ }
+
+ .memory-card{
+  height:78px;
+  font-size:30px;
+ }
+
+ .rescue-grid{
+  grid-template-columns:repeat(4,minmax(50px,70px));
+  gap:8px;
+ }
+
+ .rescue-item{
+  height:68px;
+  font-size:28px;
+ }
+
+ .three-r{grid-template-columns:1fr}
+
+ .page-navigation button{
+  padding:11px 14px;
+  font-size:12px;
+ }
+
+ .solutions-intro:after{font-size:65px}
+}
+
+@media(max-width:380px){
+
+ .top-menu .nav-btn{
+  padding:7px 8px;
+  font-size:9px;
+ }
+
+ .page-navigation{gap:8px}
+
+ .page-navigation button{
+  padding:10px;
+  font-size:11px;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENÚ SUPERIOR -->
+
+<header class="top-menu" id="topMenu">
+ <div class="logo">ECO<span>PLANET.</span> 🌎</div>
+
+ <nav class="navigation">
+  <button class="nav-btn" data-page="inicio" onclick="go('inicio')">Inicio</button>
+  <button class="nav-btn" data-page="contaminacion" onclick="go('contaminacion')">Contaminación</button>
+  <button class="nav-btn" data-page="soluciones" onclick="go('soluciones')">Soluciones</button>
+  <button class="nav-btn" data-page="juegos" onclick="go('juegos')">Juegos</button>
+  <button class="nav-btn" data-page="misiones" onclick="go('misiones')">Misiones</button>
+ </nav>
+</header>
+
+<!-- PORTADA -->
+
+<section id="portada" class="hero">
+
+ <div class="logo">ECO<span>PLANET.</span> 🌎</div>
+
+ <h1>PROYECTO <span>PAEC.</span></h1>
+
+ <div class="slogan">"El futuro está en tus manos"</div>
+
+ <p class="hero-description">
+  Descubre cómo nuestras acciones pueden transformar el planeta.
+  Aprende a reducir los residuos, conoce los problemas ambientales
+  y diviértete mientras encuentras soluciones.
+ </p>
+
+ <div class="navigation">
+  <button class="nav-btn" data-page="inicio" onclick="go('inicio')">Inicio</button>
+  <button class="nav-btn" data-page="contaminacion" onclick="go('contaminacion')">Contaminación</button>
+  <button class="nav-btn" data-page="soluciones" onclick="go('soluciones')">Soluciones</button>
+  <button class="nav-btn" data-page="juegos" onclick="go('juegos')">Juegos</button>
+  <button class="nav-btn" data-page="misiones" onclick="go('misiones')">Misiones</button>
+ </div>
+
+</section>
+
+<!-- INICIO -->
+
+<section class="page" id="inicio">
+
+ <div class="page-heading">
+  <small>BIENVENIDO A ECO PLANET</small>
+  <h2>Un planeta, una responsabilidad.</h2>
+  <p>
+   La Tierra es nuestro hogar y necesita que actuemos.
+   Conoce por qué es importante generar menos residuos y
+   cómo podemos construir un futuro más sostenible.
+  </p>
+ </div>
+
+ <div class="cards">
+
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=700" alt="Naturaleza">
+   <div class="card-content">
+    <h3>🌳 Nuestro hogar</h3>
+    <p>La naturaleza nos proporciona agua, aire, alimentos y recursos esenciales para la vida.</p>
+   </div>
+  </div>
+
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=700" alt="Plantas">
+   <div class="card-content">
+    <h3>🌱 Nuestra misión</h3>
+    <p>Reducir la cantidad de residuos y proteger los ecosistemas mediante acciones responsables.</p>
+   </div>
+  </div>
+
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=700" alt="Cuidado ambiental">
+   <div class="card-content">
+    <h3>💚 Nuestro futuro</h3>
+    <p>Los pequeños cambios de hoy pueden contribuir a un planeta más limpio para las siguientes generaciones.</p>
+   </div>
+  </div>
+
+ </div>
+
+ <!-- NUEVO APARTADO DE AUDIO Y VIDEO -->
+
+ <div class="media-section">
+
+  <div class="page-heading">
+   <small>CONTENIDO MULTIMEDIA</small>
+   <h2>🎧 Aprende y escucha</h2>
+   <p>
+    Conoce la importancia del cuidado ambiental mediante
+    una narración y un video educativo.
+   </p>
+  </div>
+
+  <div class="media-grid">
+
+   <!-- AUDIO -->
+
+   <div class="media-card">
+
+    <div class="media-icon">🎙️</div>
+
+    <h3>Audio: Cuidemos nuestro planeta</h3>
+
+    <p>
+     Escucha una explicación sobre el Proyecto PAEC,
+     los problemas ambientales y las acciones que podemos
+     realizar para proteger nuestro planeta.
+    </p>
+
+    <div class="audio-controls">
+     <button onclick="playNarration()">▶ Reproducir</button>
+     <button class="secondary" onclick="pauseNarration()">⏸ Pausar</button>
+     <button class="secondary" onclick="stopNarration()">⏹ Detener</button>
+    </div>
+
+    <div class="audio-status" id="audioStatus">
+     Audio listo para reproducirse.
+    </div>
+
+   </div>
+
+   <!-- VIDEO -->
+
+   <div class="media-card">
+
+    <div class="media-icon">🎬</div>
+
+    <h3>Video: Las 3R del medio ambiente</h3>
+
+    <p>
+     Aprende cómo reducir, reutilizar y reciclar
+     para disminuir los residuos y cuidar los recursos naturales.
+    </p>
+
+    <div class="video-container">
+     <iframe
+      src="https://www.youtube-nocookie.com/embed/cvakvfXj0KE"
+      title="Video educativo sobre las tres R"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+     </iframe>
+    </div>
+
+   </div>
+
+  </div>
+
+ </div>
+
+ <br><br>
+
+ <button class="btn" onclick="go('contaminacion')">
+  Conocer los problemas →
+ </button>
+
+ <div class="page-navigation">
+  <button onclick="home()">← Portada</button>
+  <button onclick="go('contaminacion')">Siguiente página →</button>
+ </div>
+
+</section>
+
+<!-- CONTAMINACIÓN -->
+
+<section class="page" id="contaminacion">
+
+ <div class="page-heading">
+  <small>01 / CONOCE EL PROBLEMA</small>
+  <h2>La contaminación del planeta</h2>
+  <p>
+   Selecciona una imagen para descubrir qué está pasando,
+   cuáles son sus consecuencias y cómo podemos ayudar.
+  </p>
+ </div>
+
+ <div class="cards">
+
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?w=700" alt="Contaminación del agua">
+   <div class="card-content">
+    <h3>🌊 Contaminación del agua</h3>
+    <p>Los residuos que llegan a ríos y océanos.</p>
+    <button class="action" onclick="showDetail('agua')">Descubrir información ↗</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=700" alt="Contaminación por basura">
+   <div class="card-content">
+    <h3>🗑️ Contaminación por residuos</h3>
+    <p>La acumulación de basura en nuestro entorno.</p>
+    <button class="action" onclick="showDetail('residuos')">Descubrir información ↗</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=700" alt="Contaminación del aire">
+   <div class="card-content">
+    <h3>🌫️ Contaminación del aire</h3>
+    <p>Las sustancias que afectan la calidad del aire.</p>
+    <button class="action" onclick="showDetail('aire')">Descubrir información ↗</button>
+   </div>
+  </div>
+
+  <div class="card">
+   <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?w=700" alt="Deterioro de bosques">
+   <div class="card-content">
+    <h3>🌳 Deterioro de los bosques</h3>
+    <p>La pérdida de espacios naturales y biodiversidad.</p>
+    <button class="action" onclick="showDetail('bosques')">Descubrir información ↗</button>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="detail" id="detail">
+  <img id="detailImg" src="" alt="Imagen del problema ambiental">
+
+  <div class="detail-content">
+   <small style="color:var(--green)">INFORMACIÓN AMBIENTAL</small>
+   <h3 id="detailTitle"></h3>
+   <p id="detailText"></p>
+   <br>
+   <p><b style="color:var(--green)">¿Cómo podemos ayudar?</b></p>
+   <p id="detailSolution"></p>
+   <button class="close" onclick="closeDetail()">Cerrar información ✕</button>
+  </div>
+ </div>
+
+ <div class="page-navigation">
+  <button onclick="go('inicio')">← Anterior</button>
+  <button onclick="go('soluciones')">Siguiente página →</button>
+ </div>
+
+</section>
+
+<!-- SOLUCIONES CREATIVAS -->
+
+<section class="page" id="soluciones">
+
+ <div class="page-heading">
+  <small>02 / ACCIONES POSITIVAS</small>
+  <h2>¡Pequeñas acciones, grandes cambios!</h2>
+  <p>
+   No necesitamos hacer cosas extraordinarias para ayudar al planeta.
+   Podemos comenzar con pequeños hábitos en nuestra vida diaria.
+  </p>
+ </div>
+
+ <div class="solutions-intro">
+  <h3>🌎 El cambio empieza contigo</h3>
+  <p>
+   Cada decisión cuenta. Cuando reducimos nuestros residuos,
+   reutilizamos objetos y reciclamos correctamente, contribuimos
+   a cuidar los recursos naturales y construir un futuro más limpio.
+  </p>
+ </div>
+
+ <div class="three-r">
+
+  <div class="r-card">
+   <div class="big-icon">🛍️</div>
+   <h3>REDUCIR</h3>
+   <p>Consume menos y evita generar residuos innecesarios.</p>
+  </div>
+
+  <div class="r-card">
+   <div class="big-icon">🔄</div>
+   <h3>REUTILIZAR</h3>
+   <p>Utiliza nuevamente los objetos antes de desecharlos.</p>
+  </div>
+
+  <div class="r-card">
+   <div class="big-icon">♻️</div>
+   <h3>RECICLAR</h3>
+   <p>Separa los materiales para que puedan aprovecharse otra vez.</p>
+  </div>
+
+ </div>
+
+ <div class="page-heading">
+  <small>HÁBITOS PARA EL DÍA A DÍA</small>
+  <h2>Seis formas de cuidar nuestro planeta</h2>
+ </div>
+
+ <div class="solutions-grid">
+
+  <div class="solution-card">
+   <span class="solution-number">01</span>
+   <div class="solution-icon">💧</div>
+   <h3>Ahorra agua</h3>
+   <p>
+    Cierra la llave mientras te cepillas los dientes,
+    toma duchas responsables y evita desperdiciar agua.
+   </p>
+   <div class="tip">
+    <b>💡 Consejo:</b> Utiliza un recipiente para aprovechar
+    el agua cuando sea posible.
+   </div>
+  </div>
+
+  <div class="solution-card">
+   <span class="solution-number">02</span>
+   <div class="solution-icon">🌳</div>
+   <h3>Protege los árboles</h3>
+   <p>
+    Cuida las plantas, evita dañar las áreas verdes
+    y utiliza el papel de manera responsable.
+   </p>
+   <div class="tip">
+    <b>💡 Consejo:</b> Aprovecha ambas caras de las hojas
+    antes de utilizar papel nuevo.
+   </div>
+  </div>
+
+  <div class="solution-card">
+   <span class="solution-number">03</span>
+   <div class="solution-icon">🛒</div>
+   <h3>Compra responsablemente</h3>
+   <p>
+    Elige productos duraderos, evita empaques innecesarios
+    y compra solamente lo que necesitas.
+   </p>
+   <div class="tip">
+    <b>💡 Consejo:</b> Lleva una bolsa reutilizable
+    cuando salgas de compras.
+   </div>
+  </div>
+
+  <div class="solution-card">
+   <span class="solution-number">04</span>
+   <div class="solution-icon">🔋</div>
+   <h3>Cuida la energía</h3>
+   <p>
+    Apaga las luces cuando no las necesites
+    y desconecta los aparatos que no estés utilizando.
+   </p>
+   <div class="tip">
+    <b>💡 Consejo:</b> Aprovecha la luz natural
+    durante el día.
+   </div>
+  </div>
+
+  <div class="solution-card">
+   <span class="solution-number">05</span>
+   <div class="solution-icon">🐢</div>
+   <h3>Protege a los animales</h3>
+   <p>
+    No arrojes basura en espacios naturales
+    y respeta los hábitats de los seres vivos.
+   </p>
+   <div class="tip">
+    <b>💡 Consejo:</b> Mantén limpios los parques
+    y evita molestar a los animales.
+   </div>
+  </div>
+
+  <div class="solution-card">
+   <span class="solution-number">06</span>
+   <div class="solution-icon">🧴</div>
+   <h3>Evita los desechables</h3>
+   <p>
+    Sustituye los productos de un solo uso por
+    alternativas que puedas utilizar varias veces.
+   </p>
+   <div class="tip">
+    <b>💡 Consejo:</b> Utiliza una botella reutilizable
+    en lugar de comprar botellas constantemente.
+   </div>
+  </div>
+
+ </div>
+
+ <div class="impact-banner">
+  <h3>💚 ¡Tú puedes hacer la diferencia!</h3>
+  <p>
+   No importa qué tan pequeña sea tu acción,
+   lo importante es comenzar y mantener el compromiso.
+  </p>
+ </div>
+
+ <div class="page-navigation">
+  <button onclick="go('contaminacion')">← Anterior</button>
+  <button onclick="go('juegos')">Siguiente página →</button>
+ </div>
+
+</section>
+
+<!-- JUEGOS -->
+
+<section class="page" id="juegos">
+
+ <div class="page-heading">
+  <small>03 / ECO GAMING</small>
+  <h2>¡Bienvenido a la zona de juegos!</h2>
+  <p>
+   Supera los desafíos, demuestra tus conocimientos
+   y gana puntos ecológicos.
+  </p>
+ </div>
+
+ <div class="score">
+  🏆 PUNTOS TOTALES: <span id="totalScore">0</span>
+ </div>
+
+ <!-- JUEGO 1: QUIZ -->
+
+ <div class="game">
+  <h3>🧠 1. ECO QUIZ</h3>
+  <p>Contesta las preguntas y descubre cuánto sabes del planeta.</p>
+
+  <div id="quizQuestion"></div>
+  <div class="answers" id="quizAnswers"></div>
+  <div class="feedback" id="quizFeedback"></div>
+
+  <button class="action" id="nextQuestion" style="display:none" onclick="nextQuestion()">
+   Siguiente pregunta →
+  </button>
+ </div>
+
+ <!-- JUEGO 2: SOPA DE LETRAS -->
+
+ <div class="game">
+  <h3>🔎 2. SOPA DE LETRAS ECOLÓGICA</h3>
+
+  <p>
+   Encuentra las cinco palabras. Primero pulsa la letra inicial
+   y después la letra final de cada palabra.
+   Todas aparecen horizontalmente.
+  </p>
+
+  <div class="word-list" id="wordList"></div>
+  <div class="word-grid" id="wordGrid"></div>
+
+  <div class="feedback" id="wordFeedback">
+   ¡Encuentra las 5 palabras!
+  </div>
+
+  <button class="action" onclick="newWordSearch()">Nueva sopa ↻</button>
+ </div>
+
+ <!-- JUEGO 3: MEMORAMA -->
+
+ <div class="game">
+  <h3>🧩 3. MEMORIA DEL PLANETA</h3>
+
+  <p>
+   Encuentra las ocho parejas de símbolos ecológicos.
+   ¡Pon a prueba tu memoria!
+  </p>
+
+  <div class="score">
+   Parejas encontradas: <span id="pairs">0</span>/8
+  </div>
+
+  <div class="memory-grid" id="memoryGrid"></div>
+
+  <div class="feedback" id="memoryFeedback"></div>
+
+  <button class="action" onclick="startMemory()">Reiniciar juego ↻</button>
+ </div>
+
+ <!-- JUEGO 4: CLASIFICAR -->
+
+ <div class="game">
+  <h3>🗑️ 4. CLASIFICA LOS RESIDUOS</h3>
+
+  <p>Selecciona la categoría que corresponde a cada residuo.</p>
+
+  <div id="sortItems"></div>
+
+  <button class="action" onclick="checkSorting()">Comprobar respuestas</button>
+
+  <div class="feedback" id="sortFeedback"></div>
+
+  <button class="action" onclick="newSorting()">Nuevo reto ↻</button>
+ </div>
+
+ <!-- JUEGO 5: RESCATA EL PLANETA -->
+
+ <div class="game">
+  <h3>🌎 5. ¡RESCATA EL PLANETA!</h3>
+
+  <p>
+   ¡El planeta necesita tu ayuda! Encuentra los residuos
+   escondidos entre los elementos de la naturaleza.
+   Pulsa solamente la basura para recogerla.
+  </p>
+
+  <div class="score">
+   🧹 Residuos encontrados:
+   <span id="rescueCount">0</span>/8
+  </div>
+
+  <div class="rescue-grid" id="rescueGrid"></div>
+
+  <div class="feedback" id="rescueFeedback">
+   ¡Encuentra los ocho residuos para limpiar el planeta!
+  </div>
+
+  <button class="action" onclick="startRescue()">Volver a jugar ↻</button>
+ </div>
+
+ <div class="page-navigation">
+  <button onclick="go('soluciones')">← Anterior</button>
+  <button onclick="go('misiones')">Siguiente página →</button>
+ </div>
+
+</section>
+
+<!-- MISIONES -->
+
+<section class="page" id="misiones">
+
+ <div class="page-heading">
+  <small>04 / TU COMPROMISO</small>
+  <h2>Misiones ecológicas</h2>
+  <p>
+   Completa estas acciones en tu vida diaria y registra
+   tus avances para convertirte en un agente de cambio.
+  </p>
+ </div>
+
+ <div class="panel">
+
+  <div class="score">
+   🌎 PROGRESO: <span id="missionCount">0/8</span>
+  </div>
+
+  <div class="progress">
+   <div id="missionBar"></div>
+  </div>
+
+  <div id="missionList"></div>
+
+ </div>
+
+ <div class="panel" style="text-align:center">
+  <h3>💚 ¡Gracias por cuidar nuestro planeta!</h3>
+  <p style="color:var(--muted);margin-top:10px">
+   Recuerda que cada acción cuenta. El cambio empieza contigo.
+  </p>
+ </div>
+
+ <div class="page-navigation">
+  <button onclick="go('juegos')">← Anterior</button>
+  <button onclick="home()">Volver a portada 🏠</button>
+ </div>
+
+</section>
+
+<!-- PIE DE PÁGINA -->
+
+<footer>
+ <div class="logo">ECO<span>PLANET.</span> 🌎</div>
+ <p>EL FUTURO ESTÁ EN TUS MANOS.</p>
+ <p>Proyecto de conciencia ambiental | Reduce · Reutiliza · Recicla</p>
+ <p>© 2026 ECO PLANET</p>
+</footer>
+
+<script>
+
+// NAVEGACIÓN
+
+function go(id){
+
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+
+ document.querySelectorAll('.nav-btn').forEach(b=>{
+  b.classList.toggle('selected',b.dataset.page===id);
+ });
+
+ document.getElementById('portada').style.display='none';
+ document.getElementById('topMenu').style.display='flex';
+
+ document.getElementById(id).classList.add('active');
+
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function home(){
+
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+
+ document.querySelectorAll('.nav-btn').forEach(b=>{
+  b.classList.remove('selected');
+ });
+
+ document.getElementById('topMenu').style.display='none';
+ document.getElementById('portada').style.display='flex';
+
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+
+// AUDIO: NARRACIÓN EN ESPAÑOL
+
+const narrationText =
+"Bienvenidos al Proyecto PAEC. PAEC significa Programa Aula, Escuela y Comunidad. " +
+"Este proyecto busca promover el cuidado del medio ambiente y la participación de nuestra comunidad escolar. " +
+"A través de él podemos reconocer los problemas ambientales de nuestro entorno y proponer soluciones. " +
+"La contaminación del agua, del aire y del suelo afecta a los seres vivos. " +
+"Podemos ayudar reduciendo el uso de plásticos, reutilizando materiales, separando residuos, ahorrando agua y cuidando las áreas verdes. " +
+"El cuidado del planeta es una responsabilidad compartida. " +
+"Si trabajamos juntos, podemos construir una escuela y una comunidad más limpias y saludables. " +
+"Recuerda: el futuro está en tus manos. ¡Cuidemos nuestro planeta!";
+
+let narration = null;
+
+function playNarration(){
+
+ if(!('speechSynthesis' in window)){
+  document.getElementById('audioStatus').textContent =
+  'Tu navegador no permite reproducir la narración automática.';
+  return;
+ }
+
+ const synth = window.speechSynthesis;
+
+ if(synth.paused){
+  synth.resume();
+  document.getElementById('audioStatus').textContent =
+  '▶ Narración en reproducción.';
+  return;
+ }
+
+ if(synth.speaking){
+  synth.cancel();
+ }
+
+ narration = new SpeechSynthesisUtterance(narrationText);
+
+ narration.lang = 'es-MX';
+ narration.rate = 0.9;
+ narration.pitch = 1;
+ narration.volume = 1;
+
+ narration.onstart = function(){
+  document.getElementById('audioStatus').textContent =
+  '▶ Reproduciendo narración...';
+ };
+
+ narration.onend = function(){
+  document.getElementById('audioStatus').textContent =
+  '¡Narración terminada! Gracias por escuchar.';
+ };
+
+ narration.onerror = function(){
+  document.getElementById('audioStatus').textContent =
+  'No se pudo reproducir el audio. Inténtalo nuevamente.';
+ };
+
+ synth.speak(narration);
+}
+
+function pauseNarration(){
+
+ if('speechSynthesis' in window && window.speechSynthesis.speaking){
+  window.speechSynthesis.pause();
+
+  document.getElementById('audioStatus').textContent =
+  '⏸ Narración pausada.';
+ }
+}
+
+function stopNarration(){
+
+ if('speechSynthesis' in window){
+  window.speechSynthesis.cancel();
+
+  document.getElementById('audioStatus').textContent =
+  '⏹ Narración detenida.';
+ }
+}
+
+
+// INFORMACIÓN DE CONTAMINACIÓN
+
+const details={
+
+ agua:{
+  title:"Contaminación del agua",
+  img:"https://images.unsplash.com/photo-1618477461853-cf6ed80faba5?w=900",
+  text:"La contaminación del agua ocurre cuando residuos, sustancias químicas, aguas residuales y plásticos llegan a ríos, lagos y océanos. Esto puede alterar la calidad del agua, perjudicar a los animales acuáticos y afectar a las comunidades que dependen de ella. Los plásticos también pueden fragmentarse en partículas muy pequeñas.",
+  solution:"No arrojar basura a las calles ni a los ríos, reducir el uso de plásticos desechables y participar en actividades de limpieza."
+ },
+
+ residuos:{
+  title:"Contaminación por residuos",
+  img:"https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=900",
+  text:"Se produce cuando los residuos se acumulan en lugares inadecuados. Los productos desechables, los empaques y el consumo excesivo aumentan la cantidad de basura. Estos residuos pueden contaminar el suelo, obstruir drenajes y afectar a los animales.",
+  solution:"Separar los residuos, reutilizar objetos, comprar de manera responsable y evitar productos que no necesitamos."
+ },
+
+ aire:{
+  title:"Contaminación del aire",
+  img:"https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=900",
+  text:"La contaminación del aire ocurre cuando gases y partículas provenientes de vehículos, industrias, incendios y otras actividades se acumulan en la atmósfera. Puede afectar la salud de las personas, los animales y la vegetación.",
+  solution:"Evitar quemar basura, ahorrar energía, utilizar medios de transporte sostenibles cuando sea posible y cuidar las áreas verdes."
+ },
+
+ bosques:{
+  title:"Deterioro de los bosques",
+  img:"https://images.unsplash.com/photo-1448375240586-882707db888b?w=900",
+  text:"Los bosques son fundamentales porque albergan una gran diversidad de especies, almacenan carbono y ayudan a mantener el equilibrio natural. La deforestación, los incendios y la contaminación pueden destruir sus hábitats.",
+  solution:"Cuidar los árboles, evitar desperdiciar papel, proteger las áreas naturales y participar en actividades de restauración."
+ }
+
+};
+
+function showDetail(key){
+
+ const d=details[key];
+
+ document.getElementById('detailImg').src=d.img;
+ document.getElementById('detailTitle').textContent=d.title;
+ document.getElementById('detailText').textContent=d.text;
+ document.getElementById('detailSolution').textContent=d.solution;
+
+ const panel=document.getElementById('detail');
+
+ panel.classList.add('show');
+
+ panel.scrollIntoView({
+  behavior:'smooth',
+  block:'center'
+ });
+
+}
+
+function closeDetail(){
+ document.getElementById('detail').classList.remove('show');
+}
+
+
+// PUNTUACIÓN
+
+let total=0;
+
+function addPoints(n){
+
+ total+=n;
+
+ document.getElementById('totalScore').textContent=total;
+
+}
+
+
+// ECO QUIZ
+
+const questions=[
+
+ {
+  q:"¿Qué significan las 3R?",
+  a:["Reducir, reutilizar y reciclar","Recoger, romper y regresar","Reparar, retirar y rellenar"],
+  c:0
+ },
+
+ {
+  q:"¿Cuál de estos residuos es orgánico?",
+  a:["Una botella","Una cáscara de plátano","Una pila"],
+  c:1
+ },
+
+ {
+  q:"¿Qué acción ayuda a disminuir el plástico?",
+  a:["Usar bolsas reutilizables","Comprar más botellas","Tirar plástico al río"],
+  c:0
+ },
+
+ {
+  q:"¿Qué debemos hacer con el papel limpio?",
+  a:["Quemarlo","Tirarlo al río","Separarlo para reciclar"],
+  c:2
+ },
+
+ {
+  q:"¿Cuál es una acción para cuidar el agua?",
+  a:["Dejar la llave abierta","Cerrar la llave cuando no se usa","Tirar basura al drenaje"],
+  c:1
+ }
+
+];
+
+let qi=0;
+let quizAnswered=false;
+
+function showQuiz(){
+
+ let q=questions[qi];
+
+ document.getElementById('quizQuestion').textContent=
+ `Pregunta ${qi+1} de ${questions.length}: ${q.q}`;
+
+ let box=document.getElementById('quizAnswers');
+
+ box.innerHTML='';
+
+ document.getElementById('quizFeedback').textContent='';
+
+ document.getElementById('nextQuestion').style.display='none';
+
+ quizAnswered=false;
+
+ q.a.forEach((a,i)=>{
+
+  let b=document.createElement('button');
+
+  b.className='answer';
+  b.textContent=a;
+
+  b.onclick=()=>answerQuiz(i);
+
+  box.appendChild(b);
+
+ });
+
+}
+
+function answerQuiz(i){
+
+ if(quizAnswered)return;
+
+ quizAnswered=true;
+
+ const q=questions[qi];
+
+ document.querySelectorAll('#quizAnswers button').forEach(b=>{
+  b.disabled=true;
+ });
+
+ if(i===q.c){
+
+  addPoints(20);
+
+  document.getElementById('quizFeedback').textContent=
+  '¡Excelente! Respuesta correcta. +20 puntos 🌱';
+
+ }else{
+
+  document.getElementById('quizFeedback').textContent=
+  '¡Sigue intentando! La respuesta correcta era: '+q.a[q.c];
+
+ }
+
+ document.getElementById('nextQuestion').style.display='inline-block';
+
+}
+
+function nextQuestion(){
+
+ qi++;
+
+ if(qi>=questions.length){
+
+  document.getElementById('quizQuestion').textContent=
+  '🎉 ¡Has terminado el Eco Quiz!';
+
+  document.getElementById('quizAnswers').innerHTML='';
+
+  document.getElementById('quizFeedback').textContent=
+  '¡Gracias por aprender sobre el planeta!';
+
+  document.getElementById('nextQuestion').style.display='none';
+
+  const b=document.createElement('button');
+
+  b.className='action';
+  b.textContent='Volver a jugar';
+
+  b.onclick=()=>{
+   qi=0;
+   showQuiz();
+  };
+
+  document.getElementById('quizAnswers').appendChild(b);
+
+ }else{
+
+  showQuiz();
+
+ }
+
+}
+
+
+// SOPA DE LETRAS CORREGIDA
+
+const words=['AGUA','ARBOL','RECICLA','TIERRA','VERDE'];
+
+let letters=[];
+let foundWords=[];
+let selected=[];
+
+function newWordSearch(){
+
+ const size=10;
+
+ letters=Array.from(
+  {length:size},
+  ()=>Array(size).fill('')
+ );
+
+ foundWords=[];
+ selected=[];
+
+ const alphabet='ABCDEFGHIJKLMNÑOPQRSTUVWXYZ';
+
+ const rows=[0,2,4,6,8];
+
+ words.forEach((word,index)=>{
+
+  const row=rows[index];
+
+  const col=Math.floor(Math.random()*(size-word.length+1));
+
+  for(let i=0;i<word.length;i++){
+   letters[row][col+i]=word[i];
+  }
+
+ });
+
+ for(let r=0;r<size;r++){
+
+  for(let c=0;c<size;c++){
+
+   if(!letters[r][c]){
+
+    letters[r][c]=alphabet[
+     Math.floor(Math.random()*alphabet.length)
+    ];
+
+   }
+
+  }
+
+ }
+
+ drawWords();
+
+}
+
+function drawWords(){
+
+ const grid=document.getElementById('wordGrid');
+
+ grid.innerHTML='';
+
+ letters.forEach((row,r)=>{
+
+  row.forEach((letter,c)=>{
+
+   const b=document.createElement('button');
+
+   b.className='letter';
+   b.textContent=letter;
+
+   b.dataset.r=r;
+   b.dataset.c=c;
+
+   b.onclick=()=>selectLetter(r,c,b);
+
+   grid.appendChild(b);
+
+  });
+
+ });
+
+ document.getElementById('wordList').innerHTML=
+ words.map(w=>
+  `<span class="word ${foundWords.includes(w)?'done':''}">${w}</span>`
+ ).join('');
+
+ document.getElementById('wordFeedback').textContent=
+ `Palabras encontradas: ${foundWords.length}/5`;
+
+}
+
+function selectLetter(r,c,b){
+
+ if(b.classList.contains('found'))return;
+
+ if(selected.length===0){
+
+  selected.push({r,c,b});
+
+  b.classList.add('selected');
+
+  document.getElementById('wordFeedback').textContent=
+  'Ahora selecciona la última letra de la palabra.';
+
+  return;
+
+ }
+
+ const first=selected[0];
+
+ const last={r,c,b};
+
+ if(first.r!==last.r){
+
+  first.b.classList.remove('selected');
+
+  selected=[];
+
+  document.getElementById('wordFeedback').textContent=
+  'Selecciona letras de la misma fila. Inténtalo de nuevo.';
+
+  return;
+
+ }
+
+ const min=Math.min(first.c,last.c);
+ const max=Math.max(first.c,last.c);
+
+ let word='';
+
+ const cells=[];
+
+ for(let col=min;col<=max;col++){
+
+  word+=letters[first.r][col];
+
+  const button=document.querySelector(
+   `.letter[data-r="${first.r}"][data-c="${col}"]`
+  );
+
+  cells.push(button);
+
+ }
+
+ if(words.includes(word) && !foundWords.includes(word)){
+
+  foundWords.push(word);
+
+  cells.forEach(button=>{
+   button.classList.remove('selected');
+   button.classList.add('found');
+  });
+
+  addPoints(20);
+
+  document.getElementById('wordFeedback').textContent=
+  `¡Encontraste ${word}! +20 puntos 🌱`;
+
+  drawWords();
+
+  if(foundWords.length===5){
+
+   document.getElementById('wordFeedback').textContent=
+   '🏆 ¡Felicidades! Encontraste todas las palabras. +100 puntos en total.';
+
+  }
+
+ }else{
+
+  const reversed=word.split('').reverse().join('');
+
+  if(words.includes(reversed) && !foundWords.includes(reversed)){
+
+   foundWords.push(reversed);
+
+   cells.forEach(button=>{
+    button.classList.remove('selected');
+    button.classList.add('found');
+   });
+
+   addPoints(20);
+
+   document.getElementById('wordFeedback').textContent=
+   `¡Encontraste ${reversed}! +20 puntos 🌱`;
+
+   drawWords();
+
+   if(foundWords.length===5){
+
+    document.getElementById('wordFeedback').textContent=
+    '🏆 ¡Felicidades! Encontraste todas las palabras.';
+
+   }
+
+  }else{
+
+   cells.forEach(button=>{
+    button.classList.remove('selected');
+   });
+
+   document.getElementById('wordFeedback').textContent=
+   'Esa no es una palabra de la lista. Inténtalo otra vez.';
+
+  }
+
+ }
+
+ selected=[];
+
+}
+
+
+// MEMORAMA DE 8 PAREJAS
+
+const symbols=[
+ '🌳','💧','♻️','🌎',
+ '🐢','🌻','🌱','🦋'
+];
+
+let deck=[];
+let firstCard=null;
+let lock=false;
+let pairCount=0;
+
+function startMemory(){
+
+ deck=[...symbols,...symbols].sort(()=>Math.random()-.5);
+
+ firstCard=null;
+ lock=false;
+ pairCount=0;
+
+ document.getElementById('pairs').textContent=0;
+
+ document.getElementById('memoryFeedback').textContent='';
+
+ const grid=document.getElementById('memoryGrid');
+
+ grid.innerHTML='';
+
+ deck.forEach((symbol)=>{
+
+  const b=document.createElement('button');
+
+  b.className='memory-card';
+  b.textContent='?';
+
+  b.onclick=()=>flipCard(b,symbol);
+
+  grid.appendChild(b);
+
+ });
+
+}
+
+function flipCard(button,symbol){
+
+ if(
+  lock ||
+  button.classList.contains('open') ||
+  button.classList.contains('matched')
+ )return;
+
+ button.textContent=symbol;
+
+ button.classList.add('open');
+
+ if(!firstCard){
+
+  firstCard={button,symbol};
+
+  return;
+
+ }
+
+ if(firstCard.symbol===symbol){
+
+  button.classList.add('matched');
+
+  firstCard.button.classList.add('matched');
+
+  firstCard=null;
+
+  pairCount++;
+
+  addPoints(15);
+
+  document.getElementById('pairs').textContent=pairCount;
+
+  if(pairCount===8){
+
+   document.getElementById('memoryFeedback').textContent=
+   '🏆 ¡Increíble! Encontraste las ocho parejas. +120 puntos.';
+
+  }
+
+ }else{
+
+  lock=true;
+
+  const previous=firstCard;
+
+  firstCard=null;
+
+  setTimeout(()=>{
+
+   button.textContent='?';
+   previous.button.textContent='?';
+
+   button.classList.remove('open');
+   previous.button.classList.remove('open');
+
+   lock=false;
+
+  },800);
+
+ }
+
+}
+
+
+// CLASIFICAR RESIDUOS
+
+const items=[
+
+ {name:'🍌 Cáscara de plátano',type:'orgánico'},
+
+ {name:'📰 Periódico',type:'papel'},
+
+ {name:'🥫 Lata de aluminio',type:'reciclable'},
+
+ {name:'🍎 Restos de manzana',type:'orgánico'},
+
+ {name:'📦 Caja de cartón',type:'papel'}
+
+];
+
+function newSorting(){
+
+ document.getElementById('sortItems').innerHTML=
+ items.map((x,i)=>
+
+ `<div class="sort-row">
+  <span>${x.name}</span>
+
+  <select id="sort${i}">
+
+   <option value="">Elige categoría</option>
+
+   <option value="orgánico">Orgánico</option>
+
+   <option value="papel">Papel y cartón</option>
+
+   <option value="reciclable">Reciclable</option>
+
+  </select>
+ </div>`
+
+ ).join('');
+
+ document.getElementById('sortFeedback').textContent='';
+
+}
+
+function checkSorting(){
+
+ let correct=0;
+ let complete=true;
+
+ items.forEach((x,i)=>{
+
+  let value=document.getElementById('sort'+i).value;
+
+  if(!value)complete=false;
+
+  if(value===x.type)correct++;
+
+ });
+
+ if(!complete){
+
+  document.getElementById('sortFeedback').textContent=
+  'Selecciona una categoría para cada residuo.';
+
+  return;
+
+ }
+
+ addPoints(correct*10);
+
+ document.getElementById('sortFeedback').textContent=
+ `¡Obtuviste ${correct} de 5 respuestas correctas! +${correct*10} puntos.`;
+
+}
+
+
+// NUEVO JUEGO: RESCATA EL PLANETA
+
+const rescueObjects=[
+ {icon:'🧴',trash:true},
+ {icon:'🐢',trash:false},
+ {icon:'🥫',trash:true},
+ {icon:'🌻',trash:false},
+ {icon:'🛍️',trash:true},
+ {icon:'🦋',trash:false},
+ {icon:'🍾',trash:true},
+ {icon:'🌳',trash:false},
+ {icon:'📦',trash:true},
+ {icon:'🐟',trash:false},
+ {icon:'🥤',trash:true},
+ {icon:'🌱',trash:false},
+ {icon:'📰',trash:true},
+ {icon:'🐬',trash:false},
+ {icon:'🧃',trash:true},
+ {icon:'🌼',trash:false}
+];
+
+let rescueFound=0;
+let rescueFinished=false;
+
+function startRescue(){
+
+ rescueFound=0;
+ rescueFinished=false;
+
+ document.getElementById('rescueCount').textContent='0';
+
+ document.getElementById('rescueFeedback').textContent=
+ '¡Encuentra los ocho residuos para limpiar el planeta!';
+
+ const grid=document.getElementById('rescueGrid');
+
+ grid.innerHTML='';
+
+ const shuffled=[...rescueObjects].sort(()=>Math.random()-.5);
+
+ shuffled.forEach((item,index)=>{
+
+  const b=document.createElement('button');
+
+  b.className='rescue-item';
+  b.textContent=item.icon;
+
+  b.setAttribute('aria-label','Elemento del planeta');
+
+  b.onclick=()=>collectRescue(b,item);
+
+  grid.appendChild(b);
+
+ });
+
+}
+
+function collectRescue(button,item){
+
+ if(rescueFinished || button.classList.contains('collected'))return;
+
+ if(item.trash){
+
+  button.classList.add('collected');
+
+  button.textContent='♻️';
+
+  rescueFound++;
+
+  addPoints(10);
+
+  document.getElementById('rescueCount').textContent=rescueFound;
+
+  document.getElementById('rescueFeedback').textContent=
+  '¡Muy bien! Recogiste un residuo. +10 puntos 🌱';
+
+  if(rescueFound===8){
+
+   rescueFinished=true;
+
+   document.getElementById('rescueFeedback').textContent=
+   '🏆 ¡MISIÓN CUMPLIDA! Limpiaste el planeta. Ganaste 80 puntos.';
+
+  }
+
+ }else{
+
+  document.getElementById('rescueFeedback').textContent=
+  '💚 ¡Ese elemento pertenece a la naturaleza! No lo recojas.';
+
+ }
+
+}
+
+
+// MISIONES
+
+const tasks=[
+
+ 'Utilizar una botella reutilizable.',
+
+ 'Separar los residuos de mi hogar.',
+
+ 'Evitar utilizar bolsas desechables.',
+
+ 'Cerrar la llave cuando no necesito agua.',
+
+ 'Reutilizar un objeto antes de desecharlo.',
+
+ 'Evitar desperdiciar alimentos.',
+
+ 'Cuidar las plantas y los árboles.',
+
+ 'Compartir información sobre el cuidado ambiental.'
+
+];
+
+function drawMissions(){
+
+ document.getElementById('missionList').innerHTML=
+ tasks.map((t,i)=>
+
+ `<div class="mission">
+  <input type="checkbox" onchange="updateMissions()">
+  <span>${t}</span>
+ </div>`
+
+ ).join('');
+
+}
+
+function updateMissions(){
+
+ let inputs=document.querySelectorAll('#missionList input');
+
+ let count=[...inputs].filter(x=>x.checked).length;
+
+ document.getElementById('missionCount').textContent=count+'/8';
+
+ document.getElementById('missionBar').style.width=
+ (count/8*100)+'%';
+
+}
+
+
+// INICIAR LOS JUEGOS
+
+showQuiz();
+
+newWordSearch();
+
+startMemory();
+
+newSorting();
+
+startRescue();
+
+drawMissions();
+
+</script>
+
+</body>
+</html>
